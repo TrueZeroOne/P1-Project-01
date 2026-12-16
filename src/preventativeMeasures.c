@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdint.h>
+#include <assert.h>
 
 #include "defines.h"
 #include "preventativeMeasures.h"
@@ -11,7 +12,7 @@
 /**
  * Reduces the transmission rate (beta) based on how effective handwashing is at preventing the spread of infection.
  * @param beta Transmission rate, between 0 and 1
- * @param effectiveness Effectiveness of heightened handwasing, between 0 and 1
+ * @param effectiveness Effectiveness of heightened handwashing, between 0 and 1
  * @return
  */
 double applyHandwashing(settings settings) {
@@ -33,20 +34,18 @@ double applyMasks(settings settings) {
  * Each unvaccinated individual has an independent probability of being vaccinated.
  * @param population Array of all people
  * @param amountOfPeople Number of people in the array
- * @param vaccinationRate Change of people being vaccinated, between 0 and 1
+ * @param vaccinationRate Chance of people being vaccinated, between 0 and 1
  */
 void vaccinatePopulation(person* population, settings settings) {
 
     // Check that the vaccination rate is within the valid range.
-    if (settings.vaccinationRate < 0.0 || settings.vaccinationRate > 1.0) {
-        return;
-    }
+    assert(settings.vaccinationRate >= 0.0 && settings.vaccinationRate <= 1.0);
 
     // Loop through every individual in the population.
     for (int i = 0; i < settings.amountOfPeople; i++) {
 
-        // Only vaccinate individuals who have not already been vaccinated.
-        if (population[i].vaccinated == 0 && randomUniform() < settings.vaccinationRate) {
+        // Vaccinate individuals
+        if (randomUniform() < settings.vaccinationRate) {
             population[i].vaccinated = 1;
         }
     }
