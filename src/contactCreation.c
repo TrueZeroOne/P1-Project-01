@@ -32,7 +32,6 @@ person* makeContacts(settings settings) {
 
     // Create a massive array (1D) consisting of:
     // Every person (their ID) written out x (contactsPerPerson) amount of times.
-
     int stubTotal = settings.amountOfPeople * settings.contactsPerPerson; // Stubs being each person ballots for drawing pairs
     if (stubTotal % 2 == 1) stubTotal--; // In case of odd amount of stubs, the last is removed
     int* stubs = malloc(sizeof(int) * stubTotal);
@@ -46,6 +45,7 @@ person* makeContacts(settings settings) {
     for (int personID = 0; personID < settings.amountOfPeople; ++personID) {
         for (int stubCount = 0; stubCount < settings.contactsPerPerson; ++stubCount) {
             // For if it is the last stub in the array when the stub total is odd. We omit the last stub to keep it even
+            // As if there is an uneven amount, it is not possible to pair them up.
             if (personID*settings.contactsPerPerson + stubCount > stubTotal - 1) {
                 continue;
             }
@@ -55,10 +55,10 @@ person* makeContacts(settings settings) {
     }
 
     // Shuffle the stub-array using Fisher-Yates:
-    // Goes from the back (to the front) and each stub is randomly switched with another
+    // Goes from the back to the front and each stub is randomly switched with another
     for (int i = stubTotal - 1; i > 0 ; --i) {
 
-        const unsigned int j = rand32()% (i + 1);
+        const unsigned int j = rand32() % (i + 1);
 
         const int temp = stubs[i];
         stubs[i] = stubs[j];
@@ -67,8 +67,8 @@ person* makeContacts(settings settings) {
 
     // Pairs up the stubs (1 with 2, 3 with 4 etc...).
     // Creates two arrays: member1 and member2 (meaning member1[0] is paired with member2[0])
-    int* member1 = malloc(sizeof(int) * stubTotal/2);
-    int* member2 = malloc(sizeof(int) * stubTotal/2);
+    int* member1 = malloc(sizeof(int) * stubTotal / 2);
+    int* member2 = malloc(sizeof(int) * stubTotal / 2);
     if (member1 == NULL || member2 == NULL) {
         printf("Could not allocate memory for member1 or member2");
         exit(EXIT_FAILURE);
@@ -133,7 +133,8 @@ person* makeContacts(settings settings) {
             contactBook[id2 * settings.contactsPerPerson + currentContacts[id2]++] = id1;
 
         // The pair is NOT valid (bad):
-        // The bad pairs are saved in the beginning of member1 and member2 (Won't be used again, and to save space)
+        // The bad pairs are saved in the beginning of member1 and member2
+        // This part of member1 and member 2 is either the current index, or has already been processed.
         // The badPair counter here acts as the pair's position in the arrays.
         } else {
             member1[badPairs] = id1;
@@ -189,15 +190,7 @@ person* makeContacts(settings settings) {
                 }
             }
 
-            // Failsafe: didn't find the reverse link, retry
-            if (contact1Pos == -1) {
-                member1[badPairs] = id1;
-                member2[badPairs] = id2;
-                badPairs++;
-                continue;
-            }
-
-            // Replace (contact1, contact2) with (id1, contact2) and (id2, contact1)
+            // Replace (contact2, contact1) and (contact1, contact2) with (contact2, id1) and (contact1, id2)
             contactBook[contact2Pos] = id2;
             contactBook[contact1Pos] = id1;
 
