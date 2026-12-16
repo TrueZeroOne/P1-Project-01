@@ -49,8 +49,8 @@ int main(void) {
     printf("Type 'EXIT' to exit\n");
     int bufSize = 6;
     char buffer[bufSize];
-    do{
+    do {
         fgets(buffer, bufSize, stdin);
-    } while (strcmp(buffer, "EXIT\n") != 0); // Keeps scanning user input until it find EXIT
+    } while (strcmp(buffer, "EXIT\n") != 0); // Keeps reading user input until it find EXIT
     return 0;
 }
