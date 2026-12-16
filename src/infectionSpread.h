@@ -14,6 +14,10 @@ infectionCounts countPopulation(const person* population, settings settings);
 void seedInfection(person* population, settings settings);
 infectionCounts stepInfection(person* population, settings settings);
 
+double transmisibility(double beta, double gamma);
+double basicReproductionNumber(settings settings);
+double reproductionNumberWithMeasures(settings settings);
+
 void runSimulation(person* population, settings settings);
 
 #endif
