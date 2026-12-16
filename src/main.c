@@ -21,15 +21,15 @@ int main(void) {
     settings settings;
     settings.amountOfPeople = 6044000; // Current estimated population of Denmark
     settings.contactsPerPerson = 14; // Average daily contacts a person has.
-    settings.beta = 0.4; // The transmission rate of the disease, 0.304 being for influenza
+    settings.beta = 0.034; // The transmission rate of the disease, 0.304 being for influenza
     settings.gamma = 0.31; // Recovery rate, i.e percent change of recovering each day
-    settings.steps = 30; // Days that the simulation runs
+    settings.steps = 365; // Days that the simulation runs
     settings.initialInfected = 10;
-    settings.lowerBound = 1; // Lowest amount of days person can be recovered
-    settings.upperBound = 14; // Highest amount of days person can be recovered
-    settings.usePreventativeMeasures = 1;
-    settings.vaccinationRate = 0.50; // Percent chance that a person is vaccinated
-    settings.vaccineEffectiveness = 0.80; // How much a vaccine lowers the transmission rate (in percent)
+    settings.lowerBound = 100; // Lowest amount of days person can be recovered
+    settings.upperBound = 180; // Highest amount of days person can be recovered
+    settings.usePreventativeMeasures = 0;
+    settings.vaccinationRate = 0.235; // Percent chance that a person is vaccinated
+    settings.vaccineEffectiveness = 0.45; // How much a vaccine lowers the transmission rate (in percent)
     settings.handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
     settings.maskEffectiveness = 0.15; // How much masks lowers transmission rate (in percent)
 

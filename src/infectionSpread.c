@@ -248,7 +248,7 @@ void runSimulation(person* population, settings settings) {
 
     printf("╚══════════════════════════════════════╝\n");
     printf("\n");
-    SLEEP_MS(2000); // 2 second delay to see settings
+    //SLEEP_MS(2000); // 2 second delay to see settings
 
     // Print the progression of the epidemic
     printf("╔════════════════════════════════════════════════════╗\n");
@@ -272,7 +272,7 @@ void runSimulation(person* population, settings settings) {
         counts = stepInfection(population, settings);
         lastStep = t;
 
-        SLEEP_MS(200); // Short delay
+        //SLEEP_MS(200); // Short delay
         formatNumber(counts.infected, infText);
         formatNumber(counts.susceptible, susText);
         formatNumber(counts.recovered, recText);
