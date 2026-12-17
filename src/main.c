@@ -21,7 +21,7 @@ int main(void) {
     settings settings; // Struct containing all settings
     settings.amountOfPeople = 6044000; // Current estimated population of Denmark
     settings.contactsPerPerson = 14; // Average daily contacts a person has.
-    settings.beta = 0.034; // The transmission rate of the disease, 0.304 being for influenza
+    settings.beta = 0.028; // The transmission rate of the disease, 0.304 being for influenza
     settings.gamma = 0.31; // Recovery rate, i.e percent change of recovering each day
     settings.steps = 30; // Days that the simulation runs
     settings.initialInfected = 10; // The amount of people infected at the start of the simulation
