@@ -58,57 +58,6 @@ void formatNumber(long n, char* out) {
 
 
 
-/**
- * Returns the probability that an infected person infects one specific
- * susceptible contact before recovering (the transmissibility, T).
- *
- * Each day the contact is infected with probability beta, and afterwards the
- * infected person recovers with probability gamma, so the person always gets
- * at least one day to spread the infection. Summing over all possible lengths
- * of the infectious period gives T = beta / (beta + gamma - beta * gamma).
- * @param beta Probability of infection per contact per day, between 0 and 1
- * @param gamma Probability of recovering per day, between 0 and 1
- */
-double transmissibility(double beta, double gamma) {
-    return beta / (beta + gamma - beta * gamma);
-}
-
-/**
- * Returns the basic reproduction number R0, i.e. how many people one infected
- * person infects on average when everyone else is susceptible and no
- * preventative measures are used.
- *
- * One of each person's contacts is usually the person who infected them, so
- * only contactsPerPerson - 1 contacts can be newly infected: R0 = T * (k - 1).
- * @param settings The settings defined for the simulation
- */
-double basicReproductionNumber(settings settings) {
-    return transmissibility(settings.beta, settings.gamma) * (settings.contactsPerPerson - 1);
-}
-
-/**
- * Returns the reproduction number when the chosen preventative measures are used.
- *
- * Handwashing and masks lower beta for everyone. Vaccination lowers beta only
- * for contacts who are vaccinated, so T is averaged over vaccinated and
- * unvaccinated contacts. Must be called with the original beta, i.e. before
- * the measures are applied to settings.beta.
- * @param settings The settings defined for the simulation
- */
-double reproductionNumberWithMeasures(settings settings) {
-    if (!settings.usePreventativeMeasures) {
-        return basicReproductionNumber(settings);
-    }
-    double beta = settings.beta
-                * (1.0 - settings.handwashingEffectiveness)
-                * (1.0 - settings.maskEffectiveness);
-    double betaVaccinated = beta * (1.0 - settings.vaccineEffectiveness);
-
-    double averageT = (1.0 - settings.vaccinationRate) * transmissibility(beta, settings.gamma)
-                    + settings.vaccinationRate * transmissibility(betaVaccinated, settings.gamma);
-
-    return averageT * (settings.contactsPerPerson - 1);
-}
 
 /**
  * Infects initialInfected randomly chosen people.
@@ -240,9 +189,6 @@ void runSimulation(person* population, settings settings) {
 
     // Getting the simulated number
     infectionCounts counts = countPopulation(population, settings);
-    // Reproduction numbers are calculated before the measures change settings.beta
-    double r0 = basicReproductionNumber(settings);
-    double rMeasures = reproductionNumberWithMeasures(settings);
 
     // Applying preventative measures
     double tempBeta = settings.beta;
@@ -270,7 +216,6 @@ void runSimulation(person* population, settings settings) {
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
     printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Transmission rate:", tempBeta * 100);
     printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Recovery rate:", settings.gamma * 100);
-    printf("║  %-24s"BLUE"%11.2f"RESET" ║\n", "R0 (no measures):", r0);
     formatNumber(settings.initialInfected, text);
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Initial infected:", text);
 
@@ -298,7 +243,6 @@ void runSimulation(person* population, settings settings) {
         else {
             printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Enabled mask usage:", "Yes");
         }
-        printf("║  %-24s"BLUE"%11.2f"RESET" ║\n", "R with measures:", rMeasures);
     }
     else {
         printf("║  %-24s"RED"%9s"RESET" ║\n", "Use preventative measures:", "No");
