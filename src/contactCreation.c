@@ -134,7 +134,7 @@ person* makeContacts(settings settings) {
 
         // The pair is NOT valid (bad):
         // The bad pairs are saved in the beginning of member1 and member2
-        // This part of member1 and member 2 is either the current index, or has already been processed.
+        // This part of member1 and member2 is either the current index, or has already been processed.
         // The badPair counter here acts as the pair's position in the arrays.
         } else {
             member1[badPairs] = id1;
