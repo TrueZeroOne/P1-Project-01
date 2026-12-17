@@ -18,16 +18,16 @@ int main(void) {
     seedRand32(time(NULL));
 
     // Standard settings for the simulation
-    settings settings;
+    settings settings; // Struct containing all settings
     settings.amountOfPeople = 6044000; // Current estimated population of Denmark
     settings.contactsPerPerson = 14; // Average daily contacts a person has.
     settings.beta = 0.034; // The transmission rate of the disease, 0.304 being for influenza
     settings.gamma = 0.31; // Recovery rate, i.e percent change of recovering each day
-    settings.steps = 365; // Days that the simulation runs
-    settings.initialInfected = 10;
+    settings.steps = 30; // Days that the simulation runs
+    settings.initialInfected = 10; // The amount of people infected at the start of the simulation
     settings.lowerBound = 100; // Lowest amount of days person can be recovered
     settings.upperBound = 180; // Highest amount of days person can be recovered
-    settings.usePreventativeMeasures = 0;
+    settings.usePreventativeMeasures = 0; // If preventative measures is used.
     settings.vaccinationRate = 0.235; // Percent chance that a person is vaccinated
     settings.vaccineEffectiveness = 0.45; // How much a vaccine lowers the transmission rate (in percent)
     settings.handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
