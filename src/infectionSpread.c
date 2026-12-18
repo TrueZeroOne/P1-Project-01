@@ -4,10 +4,10 @@
 #include <string.h>
 #ifdef _WIN32
     #include <windows.h>
-    #define SLEEP_MS(ms) Sleep(ms)
+    #define SLEEP_MS(ms) Sleep(ms) // sleep() takes milliseconds
 #else
     #include <unistd.h>
-    #define SLEEP_MS(ms) usleep((ms) * 1000)
+    #define SLEEP_MS(ms) usleep((ms) * 1000) // usleep() takes microseconds
 #endif
 #include "defines.h"
 #include "infectionSpread.h"
