@@ -6,7 +6,7 @@ It likewise enables configuration of some preventative measures, by changing the
 
 The simulation allows for user input to change all the parameters, with some limitations and safeguards to make sure the simulation runs smoothly.
 Changing the parameters, specifically the amount of people greatly affects how quickly the simulation runs.
-Running the simulation with 6 000 000 people each with 14 contacts at 30 steps takes about a minute on relatively modern hardware (2026).
+Running the simulation with 6 000 000 people each with 14 contacts at 120 steps takes about 30 seconds on relatively modern hardware (2026).
 
 ## Project Structure
 ```
