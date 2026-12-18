@@ -23,7 +23,7 @@ int main(void) {
     settings.contactsPerPerson = 14; // Average daily contacts a person has.
     settings.beta = 0.028; // The transmission rate of Influenza A
     settings.gamma = 0.31; // Recovery rate, i.e percent change of recovering each day
-    settings.steps = 30; // Days that the simulation runs
+    settings.steps = 120; // Days that the simulation runs
     settings.initialInfected = 10; // The amount of people infected at the start of the simulation
     settings.lowerBound = 100; // Lowest amount of days person can be recovered
     settings.upperBound = 180; // Highest amount of days person can be recovered
